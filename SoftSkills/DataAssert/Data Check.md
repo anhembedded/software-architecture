@@ -4,6 +4,7 @@ Mesuasmant bias
 Survivership bias
 Non-responded bias
 Anchring bias
+
 - **Define the Data:** Explicitly state what metrics, variables, and units are being presented. Clarify the exact scope of the numbers before analyzing them.
     
 - **Assess the Source:** Evaluate the origin of the data. Identify the publisher, their potential biases, funding sources, and overall credibility.

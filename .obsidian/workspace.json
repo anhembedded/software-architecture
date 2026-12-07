@@ -8,77 +8,20 @@
         "type": "tabs",
         "children": [
           {
-            "id": "d924e31156bdab84",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Planing/Propose a solution.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Propose a solution"
-            }
-          },
-          {
             "id": "0b69155865138a84",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "RAG/Gen.md",
+                "file": "Tech/C++/Interview_12_2026/02_CPP_Resource_Management.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Gen"
-            }
-          },
-          {
-            "id": "5959af5caf66f4bc",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "SoftSkills/DataAssert/Data Check.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Data Check"
-            }
-          },
-          {
-            "id": "31a55ddef742082f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "English/Interview/General/Gen.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Gen"
-            }
-          },
-          {
-            "id": "b4f0e4c2b8935441",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Linux/I_O Wait.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "I_O Wait"
+              "title": "02_CPP_Resource_Management"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -137,7 +80,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 265.5
   },
   "right": {
     "id": "8a061b600ba668d0",
@@ -256,52 +199,54 @@
       "audio-recorder:Start/stop recording": false
     }
   },
-  "active": "5959af5caf66f4bc",
+  "active": "0b69155865138a84",
   "lastOpenFiles": [
-    "SoftSkills/Decision-Making/Four Steps to Effective Decisions.md",
-    "SoftSkills/DataAssert/Data Check.md",
+    "Tech/C++/Interview_12_2026/00_Interview_Map.md",
+    "Tech/C++/Interview_12_2026/01_Memory_and_Storage.md",
+    "Tech/C++/Interview_12_2026/START_HERE.md",
+    "Tech/C++/Interview_12_2026/00_CV_Interview_Extension_Map.md",
+    "Tech/C++/Interview_12_2026/29_GCC_GDB_CMake_and_Build_Debugging.md",
+    "Tech/C++/Interview_12_2026/28_MISRA_Testing_and_Safety_Mindset.md",
+    "Tech/C++/Interview_12_2026/27_TouchGFX_and_Embedded_HMI.md",
+    "Tech/C++/Interview_12_2026/26_Qt_PySide6_and_QML.md",
+    "Tech/C++/Interview_12_2026/25_Event_Driven_Runtime_Design.md",
+    "Tech/C++/Interview_12_2026/24_Software_Architecture_and_SOLID.md",
+    "Tech/C++/Interview_12_2026/23_Python_Lua_and_PowerShell.md",
+    "Tech/C++/Interview_12_2026/22_Android_ADB_and_Automotive_Diagnostics.md",
+    "Tech/C++/Interview_12_2026/21_Embedded_Linux_Diagnostics.md",
+    "Tech/C++/Interview_12_2026/20_Concurrency_and_Async_Advanced.md",
+    "Tech/C++/Interview_12_2026/19_Embedded_Communication_and_Control.md",
+    "Tech/C++/Interview_12_2026/18_PIC_Assembly_and_Firmware_Migration.md",
+    "Tech/C++/Interview_12_2026/17_Linker_Scripts_and_Firmware_Memory.md",
+    "Tech/C++/Interview_12_2026/16_FreeRTOS_and_Real_Time.md",
+    "Tech/C++/Interview_12_2026/15_STM32_and_ARM_Cortex_M.md",
+    "Tech/C++/Interview_12_2026/14_Advanced_C_and_Modern_CPP.md",
+    "Tech/C++/Interview_12_2026/13_Software_Engineering_and_Quality.md",
+    "Tech/C++/Interview_12_2026/12_Embedded_Architecture_and_Protocols.md",
+    "Tech/C++/Interview_12_2026/11_Android_Platform.md",
+    "Tech/C++/Interview_12_2026/10_Embedded_Linux_and_Boot.md",
+    "Tech/C++/Interview_12_2026/09_Concurrency_and_IPC.md",
+    "Tech/C++/Interview_12_2026/08_OS_Processes_and_System_Calls.md",
+    "Video_Maker/Pasted image 20261202202250.png",
+    "Tech/C++/Interview_12_2026",
+    "Video_Maker/Pasted image 20261202214354.png",
+    "Video_Maker/Pasted image 20261202214343.png",
+    "Video_Maker/Pasted image 20261202214330.png",
+    "Video_Maker/Pasted image 20261202202253.png",
+    "Video_Maker",
     "SoftSkills/DataAssert",
-    "Lang/English/28-day/Day-1/Main.md",
-    "SA_Skills/Docs/Module.md",
-    "SA_Skills/key-words.md",
-    "SoftSkills/Planing/Propose a solution.md",
-    "Lang/English/week-1.md",
-    "Lang/English/28-day/28-day-english-program.md",
     "Lang/English/srs_tts_script.txt",
-    "Project-Management/New_Project/01 Clarify.md",
-    "Lang/English/28-day/Day-1/Morning.md",
-    "Lang/English/28-day/Day-1/Assert.md",
-    "Lang/English/28-day/Day-1/Night.md",
-    "SoftSkills/Thinking/Thinking New project.md",
-    "Project-Management/New_Project/Example/RAG.md",
-    "Project-Management/New_Project/Example/RAG 2.md",
-    "Project-Management/New_Project/Thinking New project.md",
-    "Project-Management/New_Project/Technical Spike Template.md",
-    "Project-Management/New_Project/Risk Register.md",
-    "Project-Management/New_Project/Project Onboarding Checklist.md",
-    "Project-Management/New_Project/PMBOK Mapping.md",
-    "Project-Management/New_Project/Glossary.md",
     "Project-Management/New_Project/Example",
-    "Project-Management/New_Project/10 Uncertainty and Principles.md",
-    "Project-Management/New_Project/09 Communication.md",
-    "Project-Management/New_Project/08 Pitfalls.md",
-    "Project-Management/New_Project/07 Approaches.md",
-    "Project-Management/New_Project/06 Validate.md",
     "Project-Management/New_Project",
     "Project-Management",
     "Tech/Pyside/DialogsAndAlerts/DialogsAndAlerts.py",
     "Tech/Linux/ItShowTime/main_user.c",
     "Tech/Linux/ItShowTime/main_sys.c",
-    "Tech/Linux/ItShowTime/CMakeLists.txt",
-    "Tech/C++/Interview/Linux",
     "Tech/Pyside/tick.png",
     "Tech/Linux/image.png",
     "Pyside/tick.png",
     "Music/Image/Pasted image 20260517211019.png",
     "Software Architecture/Clean Architecture/The Clean Architecture/Pasted image 20260519212142.png",
-    "Software Architecture/Clean Architecture/The Clean Architecture/Pasted image 20260519214929.png",
-    "Pasted image 20260517210923.png",
-    "Pasted image 20260517210941.png",
     "Untitled 1.canvas",
     "Untitled.canvas"
   ]

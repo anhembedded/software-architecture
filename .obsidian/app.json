@@ -2,5 +2,6 @@
   "spellcheck": true,
   "alwaysUpdateLinks": true,
   "showLineNumber": false,
-  "rightToLeft": false
+  "rightToLeft": false,
+  "promptDelete": false
 }
