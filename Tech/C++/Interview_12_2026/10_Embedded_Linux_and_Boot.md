@@ -63,7 +63,9 @@ A device driver is software that controls a hardware device and provides a stand
 
 **Spoken answer**
 
-A device tree is a structured description of the hardware. It tells the kernel which devices exist, where they are located, and how they are connected. A driver contains the code that actually controls a device. For example, the device tree describes a UART's register address and compatible type, while the driver knows how to configure and operate that UART.
+A device driver is a software component that acts as a bridge between the operating system and a hardware device. Instead of interacting directly with the hardware, applications and the operating system communicate through the driver.
+
+The driver handles all the hardware-specific details, such as accessing device registers, processing interrupts, and managing data transfers. This abstraction allows higher-level software to use different hardware devices through a consistent interface without needing to know how each device works internally
 
 ```dts
 // Simplified illustrative node; actual bindings depend on the board.

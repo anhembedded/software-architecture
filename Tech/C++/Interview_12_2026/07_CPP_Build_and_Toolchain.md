@@ -69,7 +69,10 @@ A static library is normally an archive of object files. The linker includes the
 
 **Spoken answer**
 
-C gives programmers direct control over memory and hardware with a relatively small language. C++ keeps much of that low-level control but adds stronger ways to express software design, including classes, templates, RAII, and generic programming. C++ is not only object-oriented; it supports several programming styles. In embedded systems, I choose language features based on the requirements and the available resources.
+C gives programmers direct control over memory and hardware with a relatively small language. 
+C++ keeps much of that low-level control but adds stronger ways to express software design, including classes, templates, RAII, and generic programming. 
+C++ is not only object-oriented; it supports several programming styles. 
+In embedded systems, I choose language features based on the requirements and the available resources.
 
 > [!note]- Technical notes
 > Both languages support procedural programming and automatic storage. C++ adds constructors, destructors, templates, overloading, exceptions and a larger standard library. `new` and `delete` are manual ownership operations unless wrapped in RAII. C++ is not a strict superset of C.

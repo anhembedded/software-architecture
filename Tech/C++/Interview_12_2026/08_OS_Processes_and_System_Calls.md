@@ -18,7 +18,9 @@ status: review
 
 **Spoken answer**
 
-A process is a running program with its own address space and resources. A thread is an execution unit inside a process. Threads in the same process share memory and many resources, but each thread has its own stack and execution context. Processes provide stronger isolation, while threads make data sharing easier. The trade-off is that shared data requires careful synchronization.
+A process is basically an independent running program. It has its own memory space and system resources. 
+A thread, on the other hand, is a unit of execution within a process. Multiple threads inside the same process share the same memory and resources, but each thread has its own stack and CPU context. 
+Processes provide better isolation and stability, while threads are more lightweight and make communication easier through shared memory. However, because threads share data, we need synchronization mechanisms like mutexes to avoid race conditions
 
 | Aspect | Process | Thread |
 |---|---|---|
@@ -65,7 +67,9 @@ stateDiagram-v2
 
 **Spoken answer**
 
-A page table helps translate virtual addresses into physical addresses. The processor's memory management unit uses these mappings and permissions to control memory access. This allows an operating system to give processes separate address spaces and protect their memory.
+A page table helps translate virtual addresses into physical addresses. 
+The processor's memory management unit uses these mappings and permissions to control memory access. 
+This allows an operating system to give processes separate address spaces and protect their memory.
 
 > [!note]- Technical notes
 > An MMU may cache translations in a TLB. An MPU can enforce region-based protection without virtual-memory page tables. Systems without page tables do not necessarily lack all memory isolation.
@@ -74,7 +78,11 @@ A page table helps translate virtual addresses into physical addresses. The proc
 
 **Spoken answer**
 
-A process descriptor is a kernel data structure that tracks a process or task, including its state, identity, and resources. A file descriptor is different: it is a small integer that identifies an open file or another I/O resource, such as a socket, within a process. Applications use file descriptors with APIs such as read, write, and close.
+A process descriptor and a file descriptor are two different concepts. A process descriptor is an internal kernel data structure that represents a process. The operating system uses it to keep track of information such as the process state, PID, scheduling information, and allocated resources.
+
+A file descriptor, on the other hand, is simply an integer that represents an open file or I/O resource within a process. For example, when a process opens a file or a socket, the OS returns a file descriptor, and the application uses that number with system calls like read(), write(), and close().
+
+In short, a process descriptor is how the kernel manages a process, while a file descriptor is how a process refers to an open file or I/O resource.
 
 > [!note]- Technical notes
 > On Linux, `task_struct` represents a task. A descriptor table maps file descriptor numbers to open file descriptions and related kernel objects. A file descriptor is not a direct pointer to the file.
@@ -83,7 +91,7 @@ A process descriptor is a kernel data structure that tracks a process or task, i
 
 **Spoken answer**
 
-A system call is a controlled interface that lets a user-space program request a service from the kernel. For example, opening a file or creating a socket requires kernel support. The processor enters kernel mode through an architecture-specific instruction. The kernel checks the request, performs the operation, and returns a result to user space.
+A system call is the mechanism that allows a user application to request services from the operating system kernel. User programs cannot directly access hardware or perform privileged operations, so they need to go through system calls. For example, when a program wants to open a file, create a process, or send data through a socket, it makes a system call. The CPU then switches from user mode to kernel mode, the kernel performs the requested operation, and the result is returned back to the application
 
 ```mermaid
 flowchart LR

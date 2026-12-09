@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Tech/C++/Interview_12_2026/06_CPP_STL.md",
+                "file": "Tech/C++/Interview_12_2026/14_Advanced_C_and_Modern_CPP.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "06_CPP_STL"
+              "title": "14_Advanced_C_and_Modern_CPP"
             }
           }
         ]
@@ -201,6 +201,14 @@
   },
   "active": "0b69155865138a84",
   "lastOpenFiles": [
+    "Tech/C++/Interview_12_2026/13_Software_Engineering_and_Quality.md",
+    "Tech/C++/Interview_12_2026/12_Embedded_Architecture_and_Protocols.md",
+    "Tech/C++/Interview_12_2026/11_Android_Platform.md",
+    "Tech/C++/Interview_12_2026/10_Embedded_Linux_and_Boot.md",
+    "Tech/C++/Interview_12_2026/09_Concurrency_and_IPC.md",
+    "Tech/C++/Interview_12_2026/08_OS_Processes_and_System_Calls.md",
+    "Tech/C++/Interview_12_2026/07_CPP_Build_and_Toolchain.md",
+    "Tech/C++/Interview_12_2026/06_CPP_STL.md",
     "Tech/C++/Interview_12_2026/05_CPP_Smart_Pointers.md",
     "Tech/C++/Interview_12_2026/04_CPP_Pointers_and_Casts.md",
     "Tech/C++/Interview_12_2026/03_CPP_Variables_and_Keywords.md",
@@ -219,14 +227,6 @@
     "Tech/C++/Interview_12_2026/22_Android_ADB_and_Automotive_Diagnostics.md",
     "Tech/C++/Interview_12_2026/21_Embedded_Linux_Diagnostics.md",
     "Tech/C++/Interview_12_2026/20_Concurrency_and_Async_Advanced.md",
-    "Tech/C++/Interview_12_2026/19_Embedded_Communication_and_Control.md",
-    "Tech/C++/Interview_12_2026/18_PIC_Assembly_and_Firmware_Migration.md",
-    "Tech/C++/Interview_12_2026/17_Linker_Scripts_and_Firmware_Memory.md",
-    "Tech/C++/Interview_12_2026/16_FreeRTOS_and_Real_Time.md",
-    "Tech/C++/Interview_12_2026/15_STM32_and_ARM_Cortex_M.md",
-    "Tech/C++/Interview_12_2026/14_Advanced_C_and_Modern_CPP.md",
-    "Tech/C++/Interview_12_2026/13_Software_Engineering_and_Quality.md",
-    "Tech/C++/Interview_12_2026/12_Embedded_Architecture_and_Protocols.md",
     "Video_Maker/Pasted image 20261202202250.png",
     "Tech/C++/Interview_12_2026",
     "Video_Maker/Pasted image 20261202214354.png",

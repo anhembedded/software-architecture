@@ -18,16 +18,18 @@ status: review
 
 **Spoken answer**
 
-The SDLC describes the activities involved in developing and maintaining software. These include requirements analysis, design, implementation, testing, deployment, and maintenance. The goal is to deliver software that meets the requirements while controlling quality, risk, cost, and schedule. The exact process depends on the project.
+SDLC stands for Software Development Life Cycle. It's a structured process that guides how software is developed, delivered, and maintained. Typically, it starts with gathering and analyzing requirements, followed by system design, implementation, testing, deployment, and ongoing maintenance.
 
-| Activity | Typical output |
-|---|---|
-| Requirements | Agreed requirements, acceptance criteria |
-| Design | Architecture, interfaces, detailed design |
-| Implementation | Source code and component checks |
-| Testing | Unit, integration, system and acceptance evidence |
-| Deployment | Released software or firmware |
-| Maintenance | Bug fixes, updates, ongoing support |
+The purpose of the SDLC is to make sure the software meets business and technical requirements while managing quality, cost, schedule, and project risks. Depending on the team and project, the SDLC can follow different models, such as Waterfall, Agile, or Scrum.
+
+| Activity       | Typical output                                    |
+| -------------- | ------------------------------------------------- |
+| Requirements   | Agreed requirements, acceptance criteria          |
+| Design         | Architecture, interfaces, detailed design         |
+| Implementation | Source code and component checks                  |
+| Testing        | Unit, integration, system and acceptance evidence |
+| Deployment     | Released software or firmware                     |
+| Maintenance    | Bug fixes, updates, ongoing support               |
 
 > [!note]- Technical notes
 > These activities need not occur strictly in order. Waterfall, iterative approaches, V-Model and Agile practices organize them differently. CI/CD and automated testing can improve feedback and repeatability.
@@ -36,7 +38,11 @@ The SDLC describes the activities involved in developing and maintaining softwar
 
 **Spoken answer**
 
-SDLC describes the overall software development process. OOAD, or Object-Oriented Analysis and Design, is an approach for understanding a problem and designing software around objects, responsibilities, and relationships. OOAD can be used within the analysis and design activities of the SDLC. They solve different problems and do not conflict with each other.
+SDLC and OOAD are related, but they focus on different things. SDLC, or Software Development Life Cycle, describes the overall process of building and maintaining software, from requirements gathering all the way to deployment and maintenance.
+
+OOAD, which stands for Object-Oriented Analysis and Design, is a design approach used during the analysis and design phases. It focuses on identifying objects, defining their responsibilities, and modeling the relationships between them.
+
+So, I see SDLC as the roadmap for the entire project, while OOAD is one of the techniques used to design the software within that roadmap. They complement each other rather than compete with each other
 
 > [!note]- Technical notes
 > OOAD may use UML, use cases, class diagrams and interaction models. It is not required for every project and can be applied iteratively. Object-oriented design does not automatically produce good architecture; cohesion, coupling and clear responsibilities matter.
@@ -45,7 +51,11 @@ SDLC describes the overall software development process. OOAD, or Object-Oriente
 
 **Spoken answer**
 
-The V-Model is a development model that links each design or requirements activity with a corresponding testing activity. For example, system requirements are linked to system testing, and detailed design is linked to unit testing. The main benefit is that test planning and traceability start early instead of waiting until implementation is complete. This is useful in projects that need strong verification and documentation.
+The V-Model is a software development model that emphasizes verification and validation throughout the project. The idea is that every development phase has a corresponding testing phase.
+
+For example, requirements are validated through system testing, high-level design is verified through integration testing, and detailed design is verified through unit testing.
+
+One of the main advantages of the V-Model is that testing is planned from the beginning rather than being treated as a separate activity after coding is finished. This improves traceability and helps detect issues earlier in the development process. Because of that, the V-Model is often used in projects where quality, reliability, and documentation are critical
 
 | Development side | Typical corresponding test |
 |---|---|
@@ -61,7 +71,11 @@ The V-Model is a development model that links each design or requirements activi
 
 **Spoken answer**
 
-Agile is an approach that values working software, collaboration, and responding to change. Teams deliver work in smaller steps and use feedback to improve the product. Waterfall usually follows a more sequential plan with clearly defined phases. I think the right approach depends on the project, especially its risks, requirements, and need for traceability.
+Agile and Waterfall are two different approaches to software development. Waterfall follows a sequential process where phases such as requirements, design, implementation, and testing are completed one after another. Changes later in the project can be more difficult and expensive.
+
+Agile, on the other hand, takes an iterative approach. The work is divided into smaller increments or sprints, and the team delivers working software regularly. This allows frequent feedback from stakeholders and makes it easier to adapt to changing requirements.
+
+In my view, Agile works well when requirements are likely to evolve, while Waterfall is often a better fit for projects with stable requirements and strong documentation or regulatory needs
 
 > [!note]- The four Agile values
 > - Individuals and interactions over processes and tools.
@@ -74,7 +88,10 @@ Agile is an approach that values working software, collaboration, and responding
 
 **Spoken answer**
 
-I try to prevent bugs before they reach production. I focus on common sources of difficult issues, such as concurrency, resource ownership, undefined behavior, and unexpected side effects. I use clear design, RAII, code reviews, compiler warnings, and static analysis. I also use runtime diagnostics and tests under realistic loads. My goal is not only to fix bugs, but to make the system easier to understand and verify.
+I try to prevent bugs before they reach production. 
+I focus on common sources of difficult issues, such as concurrency, resource ownership, undefined behavior, and unexpected side effects. I use clear design, RAII, code reviews, compiler warnings, and static analysis. 
+I also use runtime diagnostics and tests under realistic loads. 
+My goal is not only to fix bugs, but to make the system easier to understand and verify.
 
 | Risk area | Prevention / detection |
 |---|---|

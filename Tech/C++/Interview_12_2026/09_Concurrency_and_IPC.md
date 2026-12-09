@@ -20,12 +20,12 @@ status: review
 
 A mutex protects a shared resource by allowing only one owner at a time. A semaphore manages a number of available permits or signals that an event has happened. A counting semaphore can allow several tasks to access a limited pool of resources. The key difference is ownership: a mutex is normally released by its owner, while a semaphore can be signaled by another task.
 
-| Aspect | Mutex | Semaphore |
-|---|---|---|
-| Purpose | Mutual exclusion | Resource counting or signaling |
-| Ownership | Yes | Not normally |
-| Capacity | One owner | One or more permits |
-| Example | Protect shared data | Signal event or limit connections |
+| Aspect    | Mutex               | Semaphore                         |
+| --------- | ------------------- | --------------------------------- |
+| Purpose   | Mutual exclusion    | Resource counting or signaling    |
+| Ownership | Yes                 | Not normally                      |
+| Capacity  | One owner           | One or more permits               |
+| Example   | Protect shared data | Signal event or limit connections |
 
 ```cpp
 std::mutex mutex;
@@ -44,7 +44,8 @@ std::counting_semaphore<5> slots(5);
 
 **Spoken answer**
 
-If two threads access the same memory location at the same time, at least one access is a write, and there is no proper synchronization, we can have a data race. In C++, a data race on ordinary memory causes undefined behavior. I use a mutex for shared state with several related fields, or an atomic variable for a suitable simple operation.
+If two threads access the same memory location at the same time, at least one access is a write, and there is no proper synchronization, we can have a data race. 
+In C++, a data race on ordinary memory causes undefined behavior. I use a mutex for shared state with several related fields, or an atomic variable for a suitable simple operation.
 
 > [!note]- Technical notes
 > The formal test involves conflicting accesses not ordered by happens-before, with at least one non-atomic access. Volatile is not synchronization. A logical race condition can exist even when individual accesses are atomic. [[03_CPP_Variables_and_Keywords]] covers volatile.
@@ -53,10 +54,15 @@ If two threads access the same memory location at the same time, at least one ac
 
 **Spoken answer**
 
-Shared memory allows different processes to access the same memory region. It is useful for large data transfers because both processes can work with the same data without copying every message. However, we must agree on the data format, ownership, and synchronization. Otherwise, one process may read incomplete or inconsistent data.
+Shared memory allows different processes to access the same memory region. 
+It is useful for large data transfers because both processes can work with the same data without copying every message. 
+However, we must agree on the data format, ownership, and synchronization. 
+Otherwise, one process may read incomplete or inconsistent data.
 
 > [!note]- Technical notes
-> On POSIX systems, `shm_open`, `ftruncate`, and `mmap` are commonly used. Processes may map the same region at different virtual addresses, so raw pointers inside a shared region are often unsuitable. Use process-shared synchronization primitives where required. Shared memory setup still involves kernel operations; it is not always the fastest option for small messages.
+> On POSIX systems, `shm_open`, `ftruncate`, and `mmap` are commonly used. 
+> Processes may map the same region at different virtual addresses, so raw pointers inside a shared region are often unsuitable. 
+> Use process-shared synchronization primitives where required. Shared memory setup still involves kernel operations; it is not always the fastest option for small messages.
 
 ```cpp
 // Illustrative POSIX setup; production code must check every error.
@@ -75,7 +81,11 @@ shm_unlink("/my_shm");
 
 **Spoken answer**
 
-IPC stands for inter-process communication. Two common approaches are shared memory and message passing. Shared memory is useful for large or frequent data transfers. Message passing uses mechanisms such as pipes, sockets, message queues, or Android Binder. It provides clearer communication boundaries and is often easier to organize between independent services.
+IPC stands for Inter-Process Communication, which refers to the mechanisms that allow processes to exchange data and coordinate with each other. The two main approaches are shared memory and message passing.**
+
+Shared memory allows multiple processes to access the same memory region, making it very efficient for transferring large amounts of data because there's no need to copy the data multiple times. However, it requires synchronization mechanisms such as mutexes or semaphores
+
+Message passing involves sending data between processes using mechanisms like pipes, sockets, message queues, or Binder on Android. It's generally easier to manage because the communication boundaries are clearer, although it can introduce some overhead due to data copying.
 
 | IPC | Suitable use |
 |---|---|
@@ -93,7 +103,11 @@ IPC stands for inter-process communication. Two common approaches are shared mem
 
 **Spoken answer**
 
-In synchronous communication, the caller waits for the operation or response before continuing. In asynchronous communication, the caller can continue and receive the result later. Asynchronous designs can improve responsiveness, but they also require a clear way to handle completion, errors, and timeouts.
+The main difference is that synchronous communication blocks the caller until the operation is finished and a result is available. The caller basically waits before doing anything else.
+
+With asynchronous communication, the caller starts the operation and can continue doing other work without waiting. The result is delivered later, typically through a callback, event, future, or another notification mechanism.
+
+Asynchronous communication can improve responsiveness and overall system performance, especially for I/O operations. However, it also introduces additional complexity because we need to handle completion, error handling, and timeouts properly.
 
 > [!note]- Technical notes
 > Blocking/non-blocking describes whether a call waits; synchronous/asynchronous describes completion semantics, so these terms are not always interchangeable. Even an asynchronous send may block when a buffer is full, depending on the API. Direct communication names a peer; indirect communication uses a queue, port, or broker. Buffer ownership and capacity may be managed by the OS, library, or application.

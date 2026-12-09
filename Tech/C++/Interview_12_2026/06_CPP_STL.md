@@ -33,7 +33,10 @@ Using STL helps me write less code, reduce bugs, and improve maintainability.
 
 **Spoken answer**
 
-Sequence containers store elements in a sequence. Ordered associative containers organize elements by keys, and unordered containers use hashing. Container adaptors provide a restricted interface for specific access patterns, such as a stack or a queue. I choose a container based on access patterns, memory usage, and timing requirements.
+There are different types of containers in C++. 
+Sequence containers store data in order, 
+while ordered associative containers organize elements based on keys, and unordered containers use hashing for faster access. 
+Container adaptors, such as stacks and queues, provide a more restricted interface for specific use cases. When choosing a container, I usually consider how the data will be accessed, memory efficiency, and performance requirements, especially the time complexity of operations.
 
 | Category | Containers | Main characteristic |
 |---|---|---|
@@ -49,7 +52,10 @@ Sequence containers store elements in a sequence. Ordered associative containers
 
 **Spoken answer**
 
-An array has a fixed number of elements, while a vector can grow or shrink at runtime. Both provide contiguous storage and constant-time indexed access. A vector manages its storage automatically, but growing it may require a new allocation and moving elements. For a fixed-size embedded buffer, I prefer `std::array`. If the size needs to change, `std::vector` is often a good choice.
+An array has a fixed number of elements, while a vector can grow or shrink at runtime. 
+Both provide contiguous storage and constant-time indexed access. 
+A vector manages its storage automatically, but growing it may require a new allocation and moving elements. 
+For a fixed-size embedded buffer, I prefer `std::array`. If the size needs to change, `std::vector` is often a good choice.
 
 | Aspect | `std::array` | `std::vector` |
 |---|---|---|
@@ -60,19 +66,23 @@ An array has a fixed number of elements, while a vector can grow or shrink at ru
 | Reallocation | No | Possible |
 
 > [!note]- Technical notes
-> Built-in arrays differ from `std::array` and can decay to pointers in many contexts. An array can live in static, automatic, or dynamic storage. Vector access is not inherently slower. `reserve` can reduce reallocations, and `.at()` performs bounds checking; `operator[]` does not normally check bounds. Reallocation invalidates pointers, references, and iterators into the vector.
+> Built-in arrays differ from `std::array` and can decay to pointers in many contexts. 
+> An array can live in static, automatic, or dynamic storage. 
+> Vector access is not inherently slower. `reserve` can reduce reallocations, and `.at()` performs bounds checking; `operator[]` does not normally check bounds. Reallocation invalidates pointers, references, and iterators into the vector.
 
 ## 4. Why use a vector instead of an array?
 
 **Spoken answer**
 
-I use a vector when the number of elements is not known in advance or changes over time. It handles memory management and provides convenient operations such as push, insert, and erase. But when the size is fixed and memory must be predictable, an array may be a better option.
+I use a vector when the number of elements is not known in advance or changes over time. 
+It handles memory management and provides convenient operations such as push, insert, and erase. But when the size is fixed and memory must be predictable, an array may be a better option.
 
 ## 5. What is the difference between an array, a vector, and a list?
 
 **Spoken answer**
 
-Arrays and vectors store their elements next to each other in memory, so they support fast indexed access and usually have good cache locality. A list stores elements in separate linked nodes. It supports constant-time insertion and removal when the position is already known, but finding that position may take linear time. In practice, I usually start with a vector unless I have a specific reason to use a list.
+Arrays and vectors store their elements next to each other in memory, so they support fast indexed access and usually have good cache locality. 
+A list stores elements in separate linked nodes. It supports constant-time insertion and removal when the position is already known, but finding that position may take linear time. In practice, I usually start with a vector unless I have a specific reason to use a list.
 
 > [!note]- Technical notes
 > `std::list` is normally doubly linked; `std::forward_list` is singly linked. Node allocation, pointer overhead and poor locality can outweigh theoretical insertion advantages. `deque` supports random access and efficient operations at both ends, but its storage is not generally contiguous.
@@ -81,7 +91,8 @@ Arrays and vectors store their elements next to each other in memory, so they su
 
 **Spoken answer**
 
-Iterators provide a common way to visit elements without depending on how a container stores them. This allows the same algorithm to work with different containers, as long as the iterator supports the required operations.
+Iterators provide a common way to visit elements without depending on how a container stores them. 
+This allows the same algorithm to work with different containers, as long as the iterator supports the required operations.
 
 > [!note]- Technical notes
 > Iterator categories include input, output, forward, bidirectional, random access and contiguous (C++20). `std::sort` requires random-access iterators; use `list.sort()` for a list. A set already maintains key order and its iterators do not allow modification of keys.
@@ -90,16 +101,17 @@ Iterators provide a common way to visit elements without depending on how a cont
 
 **Spoken answer**
 
-I often use `find` and `find_if` for searching, `sort` for ordering, and `count_if` for counting elements that meet a condition. I also use `accumulate` for combining values. Using standard algorithms makes the intention clearer and reduces the amount of custom code I need to maintain.
+I often use `find` and `find_if` for searching, `sort` for ordering, and `count_if` for counting elements that meet a condition. 
+I also use `accumulate` for combining values. Using standard algorithms makes the intention clearer and reduces the amount of custom code I need to maintain.
 
-| Purpose | Algorithms |
-|---|---|
-| Search | `find`, `find_if`, `binary_search` |
-| Sort | `sort`, `stable_sort`, `partial_sort` |
-| Count | `count`, `count_if` |
+| Purpose          | Algorithms                                                     |
+| ---------------- | -------------------------------------------------------------- |
+| Search           | `find`, `find_if`, `binary_search`                             |
+| Sort             | `sort`, `stable_sort`, `partial_sort`                          |
+| Count            | `count`, `count_if`                                            |
 | Remove / replace | `remove`, `remove_if`, `replace`, `erase` (container-specific) |
-| Numeric | `accumulate`, `inner_product`, `adjacent_difference` |
-| Min / max | `min_element`, `max_element` |
+| Numeric          | `accumulate`, `inner_product`, `adjacent_difference`           |
+| Min / max        | `min_element`, `max_element`                                   |
 
 > [!note]- Technical notes
 > `stable_sort` preserves the relative order of equivalent elements. `partial_sort` sorts the selected prefix with the smallest elements under the comparator. Standard algorithms have documented requirements and complexity, but performance still depends on the workload.
@@ -108,7 +120,9 @@ I often use `find` and `find_if` for searching, `sort` for ordering, and `count_
 
 **Spoken answer**
 
-`find` checks elements one by one, so it works with unsorted data. `binary_search` uses the ordering of the range to reduce the number of comparisons. It is useful for sorted data when I only need to know whether a value exists.
+`find` checks elements one by one, so it works with unsorted data. 
+`binary_search` uses the ordering of the range to reduce the number of comparisons. 
+It is useful for sorted data when I only need to know whether a value exists.
 
 > [!note]- Technical notes
 > `find` returns an iterator; `binary_search` returns a bool. `lower_bound` can locate the position. Binary search has logarithmic comparisons on a sorted range, but iterator movement can be linear without random-access iterators.

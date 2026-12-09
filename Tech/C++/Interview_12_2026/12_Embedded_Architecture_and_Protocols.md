@@ -45,7 +45,9 @@ Endianness describes the byte order of a multi-byte value in memory. In big-endi
 
 **Spoken answer**
 
-SPI stands for Serial Peripheral Interface. It is a synchronous serial interface commonly used between a microcontroller and peripherals such as sensors or Flash memory. A controller generates the clock and selects the target device. SPI is often used when we need fast, simple communication over a short distance on a board.
+SPI stands for Serial Peripheral Interface. 
+It is a synchronous serial interface commonly used between a microcontroller and peripherals such as sensors or Flash memory. 
+A controller generates the clock and selects the target device. SPI is often used when we need fast, simple communication over a short distance on a board.
 
 | Signal | Meaning |
 |---|---|
@@ -61,7 +63,9 @@ SPI stands for Serial Peripheral Interface. It is a synchronous serial interface
 
 **Spoken answer**
 
-MQTT is a lightweight messaging protocol based on the publish-subscribe model. Clients send messages to a broker using topics, and the broker forwards them to clients that subscribe to those topics. It is common in IoT systems because it has relatively low protocol overhead and supports different message delivery guarantees.
+MQTT is a lightweight messaging protocol based on the publish-subscribe model. 
+Clients send messages to a broker using topics, and the broker forwards them to clients that subscribe to those topics. 
+It is common in IoT systems because it has relatively low protocol overhead and supports different message delivery guarantees.
 
 ```mermaid
 flowchart LR
@@ -77,7 +81,10 @@ flowchart LR
 
 **Spoken answer**
 
-MQTT normally uses a broker and a publish-subscribe model, which allows producers and consumers to communicate without knowing each other directly. HTTP is usually used with a request-response model. MQTT is a good fit for continuous telemetry and event delivery, while HTTP is useful for APIs and retrieving resources. I choose based on the communication pattern and system requirements.
+MQTT normally uses a broker and a publish-subscribe model, which allows producers and consumers to communicate without knowing each other directly. 
+HTTP is usually used with a request-response model. 
+MQTT is a good fit for continuous telemetry and event delivery, while HTTP is useful for APIs and retrieving resources. 
+I choose based on the communication pattern and system requirements.
 
 > [!note]- Technical notes
 > HTTP is not inherently inefficient, and MQTT is not always lower power. Connection management, payload size, TLS, message frequency, and QoS affect actual resource use. MQTT security can include TLS, credentials, certificates and topic access controls.
