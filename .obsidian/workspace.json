@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Tech/C++/Interview_12_2026/02_CPP_Resource_Management.md",
+                "file": "Tech/C++/Interview_12_2026/06_CPP_STL.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "02_CPP_Resource_Management"
+              "title": "06_CPP_STL"
             }
           }
         ]
@@ -201,8 +201,12 @@
   },
   "active": "0b69155865138a84",
   "lastOpenFiles": [
-    "Tech/C++/Interview_12_2026/00_Interview_Map.md",
+    "Tech/C++/Interview_12_2026/05_CPP_Smart_Pointers.md",
+    "Tech/C++/Interview_12_2026/04_CPP_Pointers_and_Casts.md",
+    "Tech/C++/Interview_12_2026/03_CPP_Variables_and_Keywords.md",
+    "Tech/C++/Interview_12_2026/02_CPP_Resource_Management.md",
     "Tech/C++/Interview_12_2026/01_Memory_and_Storage.md",
+    "Tech/C++/Interview_12_2026/00_Interview_Map.md",
     "Tech/C++/Interview_12_2026/START_HERE.md",
     "Tech/C++/Interview_12_2026/00_CV_Interview_Extension_Map.md",
     "Tech/C++/Interview_12_2026/29_GCC_GDB_CMake_and_Build_Debugging.md",
@@ -223,10 +227,6 @@
     "Tech/C++/Interview_12_2026/14_Advanced_C_and_Modern_CPP.md",
     "Tech/C++/Interview_12_2026/13_Software_Engineering_and_Quality.md",
     "Tech/C++/Interview_12_2026/12_Embedded_Architecture_and_Protocols.md",
-    "Tech/C++/Interview_12_2026/11_Android_Platform.md",
-    "Tech/C++/Interview_12_2026/10_Embedded_Linux_and_Boot.md",
-    "Tech/C++/Interview_12_2026/09_Concurrency_and_IPC.md",
-    "Tech/C++/Interview_12_2026/08_OS_Processes_and_System_Calls.md",
     "Video_Maker/Pasted image 20261202202250.png",
     "Tech/C++/Interview_12_2026",
     "Video_Maker/Pasted image 20261202214354.png",

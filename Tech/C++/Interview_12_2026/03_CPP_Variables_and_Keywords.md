@@ -18,7 +18,10 @@ status: review
 
 **Spoken answer**
 
-Scope tells us where a name is visible. Lifetime tells us when an object exists and can be used. Linkage tells us whether declarations in different places refer to the same entity. Storage duration describes how long storage is available. These concepts are related, but they are not the same.
+Scope tells us where a name is visible. 
+Lifetime tells us when an object exists and can be used. 
+Linkage tells us whether declarations in different places refer to the same entity. 
+Storage duration describes how long storage is available. These concepts are related, but they are not the same.
 
 | Kind | Typical scope or access | Storage / lifetime notes |
 |---|---|---|
@@ -39,7 +42,11 @@ Scope tells us where a name is visible. Lifetime tells us when an object exists 
 
 **Spoken answer**
 
-It depends on the context. Inside a function, a static variable keeps its value between calls. At namespace scope, `static` gives a variable or function internal linkage. Inside a class, a static member belongs to the class rather than to an individual object. A static member function does not have a `this` pointer.
+It depends on the context. 
+Inside a function, a static variable keeps its value between calls. 
+At namespace scope, `static` gives a variable or function internal linkage. 
+Inside a class, a static member belongs to the class rather than to an individual object. 
+A static member function does not have a `this` pointer.
 
 ```cpp
 int nextId() {
@@ -75,7 +82,9 @@ int timeoutMs = 100;
 
 **Spoken answer**
 
-`const` means that a value cannot be modified through that const-qualified object or access path. It does not mean the value is known at compile time. `constexpr` on a variable requires a constant-expression initializer and allows the value to be used in constant expressions. A constexpr function can also run at runtime if its arguments are not compile-time constants.
+`const` means that a value cannot be modified through that const-qualified object or access path. It does not mean the value is known at compile time. 
+`constexpr` on a variable requires a constant-expression initializer and allows the value to be used in constant expressions. 
+_A constexpr function can also run at runtime if its arguments are not compile-time constants.
 
 ```cpp
 const int runtimeValue = readSensor();
@@ -89,7 +98,8 @@ constexpr int bufferSize = 128;
 
 **Spoken answer**
 
-`volatile` tells the compiler that accesses to an object are significant and must not be removed as ordinary unused accesses. In embedded systems, a common use is accessing memory-mapped hardware registers, because hardware can change their values independently of the program. However, volatile is not a replacement for atomics, mutexes, or memory barriers.
+`volatile` tells the compiler that accesses to an object are significant and must not be removed as ordinary unused accesses. 
+In embedded systems, a common use is accessing memory-mapped hardware registers, because hardware can change their values independently of the program. However, volatile is not a replacement for atomics, mutexes, or memory barriers.
 
 ```cpp
 // Illustrative address; use the actual device header in production.
@@ -103,7 +113,9 @@ auto* const status = reinterpret_cast<volatile const unsigned*>(0x40000000u);
 
 **Spoken answer**
 
-`auto` lets the compiler deduce a variable's type from its initializer. It reduces unnecessary type repetition and is especially useful with long iterator or template types. I still use explicit types when they make an interface or an important conversion easier to understand.
+`auto` lets the compiler deduce a variable's type from its initializer. 
+It reduces unnecessary type repetition and is especially useful with long iterator or template types. 
+I still use explicit types when they make an interface or an important conversion easier to understand.
 
 ```cpp
 auto count = 10;         // int
@@ -119,7 +131,10 @@ const auto& ref = value; // const int&
 
 **Spoken answer**
 
-An inline function can be defined in a header and included in multiple source files, as long as the definitions follow C++ rules. The compiler may also replace a function call with the function body to reduce call overhead. But the inline keyword does not force that optimization. I let the compiler make that decision unless profiling shows a reason to do otherwise.
+An inline function can be defined in a header and included in multiple source files, as long as the definitions follow C++ rules. 
+The compiler may also replace a function call with the function body to reduce call overhead. 
+But the inline keyword does not force that optimization. 
+I let the compiler make that decision unless profiling shows a reason to do otherwise.
 
 ```cpp
 inline int add(int a, int b) { return a + b; }

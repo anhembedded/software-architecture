@@ -18,7 +18,8 @@ status: review
 
 **Spoken answer**
 
-A pointer stores an address. It can be null, and it can point to different objects during its lifetime. A reference is an alias for an existing object. It must be initialized and cannot be made to refer to a different object afterward. I use a reference when an object is required, and a pointer when the object is optional or when I need to change the target.
+A pointer stores an address. It can be null, and it can point to different objects during its lifetime. A reference is an alias for an existing object. It must be initialized and cannot be made to refer to a different object afterward. 
+I use a reference when an object is required, and a pointer when the object is optional or when I need to change the target.
 
 > [!warning]- Interview trap
 > A reference can still become dangling if the referred object is destroyed. A reference is not a guarantee of valid lifetime. Raw pointers do not express ownership by themselves.
@@ -46,7 +47,8 @@ const int* const p3 = &a; // Fixed target; read-only access.
 
 **Spoken answer**
 
-`this` points to the current object inside a non-static member function. It allows us to access the object's members and can be used to return the current object for method chaining. Static member functions do not have a `this` pointer because they are not associated with a specific object.
+`this` points to the current object inside a non-static member function. It allows us to access the object's members and can be used to return the current object for method chaining. 
+Static member functions do not have a `this` pointer because they are not associated with a specific object.
 
 ```cpp
 class Config {
@@ -66,7 +68,9 @@ public:
 
 **Spoken answer**
 
-A void pointer is a generic object pointer. It can hold the address of an object without knowing its type. We cannot dereference it directly because the compiler needs the actual type. In C++, we must explicitly convert it back to the correct object pointer type before using it.
+A void pointer is a generic object pointer. 
+It can hold the address of an object without knowing its type. 
+We cannot dereference it directly because the compiler needs the actual type. In C++, we must explicitly convert it back to the correct object pointer type before using it.
 
 ```cpp
 int value = 42;
@@ -103,13 +107,13 @@ Common errors include null pointer dereferences, dangling pointers, memory leaks
 
 C++ provides four named casts. I use `static_cast` for ordinary explicit conversions, `dynamic_cast` when I need a checked conversion in a polymorphic hierarchy, `const_cast` to change const qualification, and `reinterpret_cast` for low-level conversions. C-style casts are less clear because they can combine several kinds of conversion.
 
-| Cast | Typical purpose | Key risk |
-|---|---|---|
-| `static_cast` | Numeric conversions, known type conversions | Unchecked downcast; narrowing |
-| `dynamic_cast` | Checked downcast or cross-cast | RTTI cost/availability; failure |
-| `const_cast` | Change const/volatile qualification | Modifying truly const object is UB |
-| `reinterpret_cast` | Low-level pointer/integer conversions | Alignment, aliasing, invalid access |
-| C-style cast | Legacy explicit conversion | Can hide unsafe conversion |
+| Cast               | Typical purpose                             | Key risk                            |
+| ------------------ | ------------------------------------------- | ----------------------------------- |
+| `static_cast`      | Numeric conversions, known type conversions | Unchecked downcast; narrowing       |
+| `dynamic_cast`     | Checked downcast or cross-cast              | RTTI cost/availability; failure     |
+| `const_cast`       | Change const/volatile qualification         | Modifying truly const object is UB  |
+| `reinterpret_cast` | Low-level pointer/integer conversions       | Alignment, aliasing, invalid access |
+| C-style cast       | Legacy explicit conversion                  | Can hide unsafe conversion          |
 
 > [!note]- Technical notes
 > A failed pointer `dynamic_cast` returns `nullptr`; a failed reference cast throws `std::bad_cast`. A cross-cast can reach another base of the same most-derived object. Checked runtime casts generally require a polymorphic source type. `static_cast` is checked for permitted conversions at compile time, but the conversion itself may execute at runtime. `reinterpret_cast` does not make dereferencing an unrelated type valid.

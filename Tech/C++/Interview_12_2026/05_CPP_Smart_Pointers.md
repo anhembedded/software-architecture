@@ -18,13 +18,19 @@ status: review
 
 **Spoken answer**
 
-Smart pointers are RAII objects that help manage the lifetime of dynamically allocated objects. They make ownership explicit and release resources automatically when appropriate. C++ has three main types: `unique_ptr`, `shared_ptr`, and `weak_ptr`. I choose between them based on the ownership model, not simply because one is more convenient.
+A smart pointer is an object that acts like a normal pointer but automatically manages memory for us, and handle ownership
+
+With raw pointers, we must remember to call `delete` manually. Smart pointers help prevent memory leaks and ownership-related bugs by releasing resources automatically when they are no longer needed.
+
+The most common smart pointers are `unique_ptr`, `shared_ptr`, and `weak_ptr`.
 
 ## 2. When would you use `std::unique_ptr`?
 
 **Spoken answer**
 
-I use `unique_ptr` when an object has one owner. It cannot be copied, but ownership can be transferred using move semantics. When the owning pointer is destroyed, it releases the resource. This is my default choice when dynamic allocation is needed and ownership is exclusive.
+I use `unique_ptr` when an object has one owner. 
+It cannot be copied, but ownership can be transferred using move semantics. 
+When the owning pointer is destroyed, it releases the resource. This is my default choice when dynamic allocation is needed and ownership is exclusive.
 
 ```cpp
 auto device = std::make_unique<Device>();
@@ -38,7 +44,15 @@ auto owner = std::move(device);
 
 **Spoken answer**
 
-I use `shared_ptr` when several components genuinely share ownership of an object. It uses reference counting, and the managed object is destroyed when the last owning shared pointer is released. It is useful, but it introduces extra memory and reference-counting overhead. I avoid it when one clear owner is enough.
+_I use `shared_ptr` when multiple objects need to share ownership of the same resource. 
+
+For example, several components might need access to the same object.
+
+`shared_ptr` keeps track of how many owners exist using reference counting. Every time a new `shared_ptr` is copied, the count increases, and when a `shared_ptr` is destroyed, the count decreases.
+
+Once the last owner releases the object, the memory is automatically freed.
+
+However, I don't use `shared_ptr` by default because it has some overhead from maintaining the reference count. If there is only one clear owner, I prefer `unique_ptr` because it's simpler and more efficient.
 
 > [!note]- Technical notes
 > A control block tracks strong and weak references. The managed object is destroyed when the strong count reaches zero, but the control block may remain while weak references exist. `make_shared` typically combines object and control-block allocation. Separate shared pointers sharing a control block can be used concurrently, but the object itself is not automatically thread-safe.
@@ -47,7 +61,15 @@ I use `shared_ptr` when several components genuinely share ownership of an objec
 
 **Spoken answer**
 
-A weak pointer observes an object managed by shared pointers without owning it. It does not keep the object alive. Before accessing the object, I call `lock` to obtain a temporary shared pointer if the object still exists. Weak pointers are useful for breaking reference cycles.
+A `weak_ptr` is a non-owning reference to an object that is managed by a `shared_ptr`.
+
+Sometimes we need to refer to an object, but we don't want to participate in its ownership. If we used another `shared_ptr`, it would increase the reference count and keep the object alive longer than necessary.
+
+A `weak_ptr` lets us observe the object without owning it. Because it doesn't affect the reference count, the object can still be destroyed when the last `shared_ptr` is released.
+
+Before using the object, I call `lock()` to get a temporary `shared_ptr`. If the object has already been destroyed, `lock()` returns an empty `shared_ptr`.
+
+A common use case is breaking circular references between objects that use `shared_ptr`.
 
 ```cpp
 auto owner = std::make_shared<Device>();
@@ -64,7 +86,8 @@ if (auto device = observer.lock()) {
 
 **Spoken answer**
 
-I use a smart pointer to express ownership, and a raw pointer or reference for non-owning access when the lifetime is clear. I prefer `unique_ptr` for exclusive ownership, `shared_ptr` for genuine shared ownership, and `weak_ptr` for observing shared objects. In a resource-constrained system, I also consider whether dynamic allocation is needed at all.
+I use a smart pointer to express ownership, and a raw pointer or reference for non-owning access when the lifetime is clear. 
+I prefer `unique_ptr` for exclusive ownership, `shared_ptr` for genuine shared ownership, and `weak_ptr` for observing shared objects. In a resource-constrained system, I also consider whether dynamic allocation is needed at all.
 
 | Ownership need | Typical choice |
 |---|---|

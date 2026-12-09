@@ -18,7 +18,13 @@ status: review
 
 **Spoken answer**
 
-The Standard Template Library is the part of the C++ library built around generic containers, algorithms, and iterators. Containers store data, iterators provide a common way to access elements, and algorithms process them. I use these tools to avoid rewriting common data structures and algorithms.
+STL is a collection of reusable data structures and algorithms provided by C++.
+
+Instead of implementing things like dynamic arrays, linked lists, sorting, or searching from scratch, I can use STL components such as `vector`, `list`, `map`, and standard algorithms like `sort` or `find`.
+
+One of the key ideas behind STL is that algorithms work with many different containers through iterators, which provide a common way to access elements.
+
+Using STL helps me write less code, reduce bugs, and improve maintainability.
 
 > [!note]- Technical notes
 > Function objects and allocators are also important STL concepts. Numeric algorithms such as `accumulate` are provided in `<numeric>`. The C++ standard library is broader than the STL.
